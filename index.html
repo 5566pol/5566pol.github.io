@@ -1,171 +1,840 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>5566pol's pagehome</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/liquid-glass.css">
-  <link rel="stylesheet" href="css/layout.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="极简二次元个人主页 · Bad Apple!! 静音字符画 · 3D Minecraft 角色展示">
+  <title>5566pol's Home</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="stylesheet" href="css/main.css?v=20">
 </head>
 <body>
+  <a href="#main-heading" class="skip-link visually-hidden">跳转到主内容</a>
 
-  <!-- ========================================================================
-       GITHUB OPTICAL LIQUID GLASS SVG REFRACTION & CHROMATIC ABERRATION FILTER
-       ======================================================================== -->
-  <svg width="0" height="0" style="position:fixed;top:0;left:0;pointer-events:none;z-index:-1" aria-hidden="true">
-    <defs>
-      <filter id="apple-liquid-refraction" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
-        <feImage id="liquid-displacement-feimage" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="dispMap" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="-28" xChannelSelector="R" yChannelSelector="G" result="dispR" />
-        <feColorMatrix in="dispR" type="matrix"
-          values="1 0 0 0 0
-                  0 0 0 0 0
-                  0 0 0 0 0
-                  0 0 0 1 0" result="chanR" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="-24" xChannelSelector="R" yChannelSelector="G" result="dispG" />
-        <feColorMatrix in="dispG" type="matrix"
-          values="0 0 0 0 0
-                  0 1 0 0 0
-                  0 0 0 0 0
-                  0 0 0 1 0" result="chanG" />
-        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="-20" xChannelSelector="R" yChannelSelector="G" result="dispB" />
-        <feColorMatrix in="dispB" type="matrix"
-          values="0 0 0 0 0
-                  0 0 0 0 0
-                  0 0 1 0 0
-                  0 0 0 1 0" result="chanB" />
-        <feBlend mode="screen" in="chanR" in2="chanG" result="rg" />
-        <feBlend mode="screen" in="rg" in2="chanB" />
-      </filter>
-    </defs>
-  </svg>
+  <!-- Fixed Minimalist Header (shared across full-page slides) -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#page-1" class="brand-mark" data-goto-page="0" aria-label="返回第一页首页">
+        <img class="brand-avatar" src="images/favicon.png" width="26" height="26" alt="" decoding="async">
+        <span class="brand-primary">5566pol's</span>
+        <span class="brand-secondary">Home</span>
+      </a>
 
-  <div class="anime-bg-wrapper" aria-hidden="true">
-    <svg class="anime-bg-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyTwilight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#090a1a" />
-          <stop offset="45%" stop-color="#1e163b" />
-          <stop offset="100%" stop-color="#070812" />
-        </linearGradient>
-        <radialGradient id="sunsetSun" cx="50%" cy="62%" r="38%">
-          <stop offset="0%" stop-color="#fff5d6" stop-opacity="0.95" />
-          <stop offset="25%" stop-color="#ffd166" stop-opacity="0.65" />
-          <stop offset="55%" stop-color="#ff6b9d" stop-opacity="0.35" />
-          <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="bocchiCyanGlow" cx="22%" cy="54%" r="32%">
-          <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0.42" />
-          <stop offset="60%" stop-color="#118ab2" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#118ab2" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="violetMagentaGlow" cx="78%" cy="52%" r="34%">
-          <stop offset="0%" stop-color="#ff6b9d" stop-opacity="0.42" />
-          <stop offset="60%" stop-color="#9d7fe6" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="#9d7fe6" stop-opacity="0" />
-        </radialGradient>
-      </defs>
+      <nav class="nav-links" aria-label="页面导航">
+        <ul>
+          <li><button type="button" class="nav-link is-active" data-goto-page="0">首页</button></li>
+          <li><button type="button" class="nav-link" data-goto-page="1">关于我</button></li>
+          <li><button type="button" class="nav-link" data-goto-page="2">通行证</button></li>
+          <li><button type="button" class="nav-link" data-goto-page="3">开源</button></li>
+          <li><button type="button" class="nav-link" data-goto-page="4">联络</button></li>
+        </ul>
+      </nav>
 
-      <rect width="1920" height="1080" fill="url(#skyTwilight)" />
-      <circle cx="960" cy="650" r="620" fill="url(#sunsetSun)" />
-      <circle cx="420" cy="560" r="520" fill="url(#bocchiCyanGlow)" />
-      <circle cx="1500" cy="540" r="540" fill="url(#violetMagentaGlow)" />
-
-      <g opacity="0.65" stroke="#ffffff" stroke-linecap="round">
-        <line x1="280" y1="140" x2="410" y2="210" stroke-width="2" opacity="0.8" />
-        <line x1="1490" y1="110" x2="1340" y2="195" stroke-width="2.2" opacity="0.9" />
-        <circle cx="520" cy="160" r="2" fill="#fff" />
-        <circle cx="780" cy="95" r="2.5" fill="#ffd166" />
-        <circle cx="1140" cy="130" r="2" fill="#ff6b9d" />
-        <circle cx="1380" cy="88" r="2.5" fill="#2ec4b6" />
-        <circle cx="960" cy="180" r="1.8" fill="#fff" />
-      </g>
-
-
-      <g opacity="0.82">
-        <circle cx="620" cy="560" r="42" fill="#ff6b9d" opacity="0.35" />
-        <circle cx="740" cy="590" r="32" fill="#ffd166" opacity="0.42" />
-        <circle cx="860" cy="550" r="48" fill="#2ec4b6" opacity="0.32" />
-        <circle cx="960" cy="585" r="54" fill="#f4d58d" opacity="0.38" />
-        <circle cx="1080" cy="555" r="44" fill="#9d7fe6" opacity="0.38" />
-        <circle cx="1200" cy="590" r="36" fill="#ff6b9d" opacity="0.36" />
-        <circle cx="1310" cy="560" r="40" fill="#38bdf8" opacity="0.34" />
-      </g>
-    </svg>
-
-    <div class="anime-bg-photo"></div>
-    <div class="anime-bg-vignette"></div>
-  </div>
-
-  <!-- 飘落波奇发饰方块与紫罗兰花瓣微光 Canvas -->
-  <canvas id="particle-canvas"></canvas>
-
-  <!-- ========================================================================
-       MODULE 1: 自动播放二次元入场过渡动画（带薇尔莉特祖母绿胸针 1.45s 柔焦羽化渐出）
-       ======================================================================== -->
-  <div id="intro-gate" class="intro-gate" aria-hidden="true">
-    <div class="shutter-panel shutter-top"></div>
-    <div class="shutter-panel shutter-bottom"></div>
-
-    <div class="kessoku-slash">
-      <div class="w-[140vw] h-2 bg-[#ff6b9d] shadow-[0_0_25px_#ff6b9d]"></div>
-      <div class="w-[140vw] h-2 bg-[#ffd166] mt-1 shadow-[0_0_25px_#ffd166]"></div>
-      <div class="w-[140vw] h-2 bg-[#118ab2] mt-1 shadow-[0_0_25px_#118ab2]"></div>
-      <div class="w-[140vw] h-2 bg-[#ef476f] mt-1 shadow-[0_0_25px_#ef476f]"></div>
-    </div>
-
-    <div class="intro-crest">
-      <!-- 双层翡翠与流金扩散光晕 -->
-      <div class="brooch-halo"></div>
-      <div class="brooch-halo-outer"></div>
-      <svg viewBox="0 0 120 120" class="w-full h-full relative z-10 drop-shadow-[0_0_28px_rgba(86,240,216,0.55)]">
-        <defs>
-          <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f4d58d" />
-            <stop offset="50%" stop-color="#d4af37" />
-            <stop offset="100%" stop-color="#9a7b2c" />
-          </linearGradient>
-          <linearGradient id="emeraldGem" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#7efce8" />
-            <stop offset="45%" stop-color="#1b998b" />
-            <stop offset="100%" stop-color="#0b5345" />
-          </linearGradient>
-          <linearGradient id="pickGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff6b9d" />
-            <stop offset="100%" stop-color="#8b6fc0" />
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="50" fill="url(#goldRim)" opacity="0.18" stroke="url(#goldRim)" stroke-width="2" />
-        <path d="M60 16 C86 16 98 40 88 70 C80 92 66 104 60 106 C54 104 40 92 32 70 C22 40 34 16 60 16 Z"
-              fill="url(#pickGrad)" opacity="0.92" stroke="#ffffff" stroke-width="1.5" />
-        <!-- 薇尔莉特祖母绿胸针宝石主体与切面反光 -->
-        <ellipse cx="60" cy="56" rx="18" ry="24" fill="url(#emeraldGem)" stroke="url(#goldRim)" stroke-width="3" />
-        <ellipse cx="55" cy="46" rx="5" ry="8" fill="#ffffff" opacity="0.45" transform="rotate(-15 55 46)" />
-        <rect x="76" y="24" width="11" height="11" rx="2" transform="rotate(-14 76 24)" fill="#ff6b9d" stroke="#fff" stroke-width="1.2" />
-        <rect x="85" y="33" width="11" height="11" rx="2" transform="rotate(12 85 33)" fill="#2ec4b6" stroke="#fff" stroke-width="1.2" />
-      </svg>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       MODULE 2: Title (鼠标周围圆圈反色) + 副标题 + 7 个扁平光学液态玻璃图标
-       ======================================================================== -->
-  <main class="minimal-stage">
-    <header class="title-block">
-      <div id="hero-title-wrap" class="liquid-title-wrap">
-        <h1 id="hero-title" class="liquid-title">5566pol's Personal Homepage</h1>
-        <span class="title-invert-spot" aria-hidden="true"></span>
+      <div class="nav-right">
+        <span class="page-readout" id="page-readout" aria-live="polite">01 / 05</span>
+        <button type="button" class="nav-cta" data-goto-page="1">
+          <span>下一页</span>
+          <span class="arrow-glyph" aria-hidden="true">↓</span>
+        </button>
       </div>
-      <p id="hero-subtitle" class="liquid-subtitle">Nothing was found on this page</p>
-    </header>
+    </div>
+  </header>
 
-    <nav id="circle-contacts-dock" class="circle-dock" aria-label="联系方式"></nav>
+  <!-- Right-side Minimal Vertical Page Indicator -->
+  <aside class="page-dots" aria-label="翻页指示器">
+    <button type="button" class="dot-btn is-active" data-goto-page="0" aria-label="第 1 页：首页" aria-current="true">
+      <span class="dot-core" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="dot-btn" data-goto-page="1" aria-label="第 2 页：关于我">
+      <span class="dot-core" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="dot-btn" data-goto-page="2" aria-label="第 3 页：My Passport">
+      <span class="dot-core" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="dot-btn" data-goto-page="3" aria-label="第 4 页：开源项目">
+      <span class="dot-core" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="dot-btn" data-goto-page="4" aria-label="第 5 页：失重联络">
+      <span class="dot-core" aria-hidden="true"></span>
+    </button>
+  </aside>
+
+  <!-- HarmonyOS-style Card Particle Dissolve Canvas -->
+  <canvas id="dissolve-canvas" class="dissolve-canvas" aria-hidden="true"></canvas>
+
+  <!-- Unified Fixed Full-Viewport 3D Minecraft Stage (vaults seamlessly from Page 2 box to Page 3!) -->
+  <canvas
+    id="mc-world-canvas"
+    class="mc-world-canvas"
+    aria-label="3D Minecraft 角色跨页互动舞台"
+  ></canvas>
+
+  <!-- Full-Page Slide Viewport (一页一页切换) -->
+  <main class="pager-viewport" id="pager-viewport">
+    <div class="pager-track" id="pager-track">
+      <!-- ==================== PAGE 1 ==================== -->
+      <section class="page-slide page-hero" id="page-1" data-page="0" aria-labelledby="main-heading">
+        <div class="hero-container">
+          <!-- Two-line Typewriter Greeting (MiMo homepage cadence) -->
+          <div class="hero-copy">
+            <h1 id="main-heading" tabindex="-1" class="hero-headline" data-cursor-invert>
+              <span class="headline-line headline-line-1">
+                <span id="tw-line1"></span><span class="tw-cursor" id="tw-cursor-1" aria-hidden="true">_</span>
+              </span>
+              <span class="headline-line headline-line-2">
+                <span id="tw-line2"></span><span class="tw-cursor" id="tw-cursor-2" hidden aria-hidden="true">_</span>
+              </span>
+            </h1>
+
+            <!-- Three Pill Action Buttons (exact MiMo visual rhythm) -->
+            <div class="hero-actions">
+              <button type="button" class="pill-btn pill-btn-dark" data-goto-page="1">
+                <span>关于我</span>
+                <span class="arrow-glyph" aria-hidden="true">→</span>
+              </button>
+              <a
+                class="pill-btn pill-btn-outline"
+                href="https://github.com/5566pol"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="前往 5566pol 的 GitHub 主页"
+              >
+                <svg class="github-mark" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                <span>GitHub</span>
+                <span class="arrow-glyph" aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="pill-btn pill-btn-outline" id="btn-hero-tint">
+                <span>切换墨色</span>
+                <span class="arrow-glyph" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bad Apple!! Silent ASCII Visual Stage (replaces the MiMo Butterfly Card) -->
+          <div class="visual-stage" id="visual-stage" data-tint="sage">
+            <canvas
+              id="bad-apple-canvas"
+              class="stage-canvas"
+              aria-label="Bad Apple 无声青瓷字符画循环动画"
+            ></canvas>
+
+            <!-- Minimalist Pause / Play icon button tucked cleanly in bottom-right corner -->
+            <button
+              type="button"
+              class="stage-corner-toggle"
+              id="btn-stage-toggle"
+              aria-label="暂停 Bad Apple 动画"
+            >
+              <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1"/>
+                <rect x="14" y="5" width="4" height="14" rx="1"/>
+              </svg>
+              <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor" hidden>
+                <path d="M8.5 5.5v13l10.5-6.5z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="scroll-hint" aria-hidden="true">
+            <span>滚轮 / ↓ 切换下一页</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SHARED IN-PLACE STAGE FOR PAGE 2 <-> PAGE 3 ==================== -->
+      <div class="stage-shared" id="stage-23">
+        <!-- PAGE 2: Giant 3D Peeking Minecraft Character + Dissolving White Box -->
+        <section class="page-slide stage-layer layer-p2 is-active" id="page-2" data-page="1" aria-labelledby="page-2-heading">
+          <div class="mc-page-wrap">
+            <!-- Transparent interactive hit zone above the white card (click to wave, drag to tilt) -->
+            <div class="mc-stage-box" id="mc-p2-hit" aria-label="点击可挥手，按住拖动可微调 3D 视角"></div>
+
+            <!-- Minimalist MiMo-style About Card (dissolves into drifting particles on Page 2 -> Page 3!) -->
+            <article class="mc-profile-card" id="mc-profile-card">
+              <div class="mc-contact-shadow" aria-hidden="true"></div>
+
+              <div class="mc-card-head">
+                <div class="mc-card-title-group">
+                  <p class="mc-kicker">02 // ABOUT ME · 5566POL</p>
+                  <h2 id="page-2-heading" class="mc-heading" data-cursor-invert>我是 5566pol，没钱但爱折腾的死二次元</h2>
+                  <p class="mc-bio">
+                    平时干得最多的几件事：在 GTA 线上高强度撕逼、拿老古董 MIX 2S 折腾刷机和内核，以及懒得手肝游戏时写个脚本偷懒。
+                    没事跟各种 AI 勾肩搭背搓点玩意，闲下来就看两集《紫罗兰永恒花园》或《孤独摇滚》。上面趴着这位戳一下会挥手，首页放 Bad Apple 纯粹是因为抽象。
+                  </p>
+                </div>
+              </div>
+
+              <div class="mc-card-footer">
+                <ul class="mc-tags" aria-label="个人标签">
+                  <li>No Money</li>
+                  <li>紫罗兰永恒花园</li>
+                  <li>孤独摇滚！</li>
+                  <li>GTA 线上</li>
+                  <li>MIX 2S 钉子户</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 3: Enlarged Stars Holographic ACG Pass Card + Character Presenting -->
+        <section class="page-slide stage-layer layer-p3" id="page-3" data-page="2" aria-labelledby="page-3-heading" aria-hidden="true">
+          <div class="p3-layout">
+            <!-- Left Column: Enlarged Stars-only WebGL2 Holographic Pass Card -->
+            <div class="p3-card-col">
+              <div class="p3-header" id="p3-header">
+                <p class="mc-kicker">03 // STARRY · MY PASSPORT</p>
+                <h2 id="page-3-heading" class="p3-heading" data-cursor-invert>My Passport</h2>
+              </div>
+
+              <div class="p3-card-wrap" id="p3-card-wrap">
+                <div
+                  class="holo-card"
+                  id="holo-pass-card"
+                  role="button"
+                  tabindex="0"
+                  aria-label="5566pol 的 My Passport，点击可 3D 翻面查看档案背面"
+                  aria-pressed="false"
+                  data-flippable
+                >
+                  <span class="holo-card__shadow" aria-hidden="true"></span>
+                  <div class="holo-card__rotor">
+                    <!-- Front Face: WebGL2 Stars Holographic Foil Canvas -->
+                    <div class="holo-card__face holo-card__face--front">
+                      <img class="holo-card__fallback" alt="" draggable="false">
+                      <canvas class="holo-card__canvas"></canvas>
+                    </div>
+
+                    <!-- Back Face: Interactive HTML ACG Citizen Dossier -->
+                    <div class="holo-card__face holo-card__face--back">
+                      <div class="pass-back">
+                        <div class="pass-back-top">
+                          <span class="pass-back-badge">STARRY PASS // 001</span>
+                          <span class="pass-back-seal" aria-hidden="true">星</span>
+                        </div>
+
+                        <div class="pass-back-identity">
+                          <h3>5566pol</h3>
+                          <p>自动手记码农 · 下北泽纸箱常驻</p>
+                        </div>
+
+                        <dl class="pass-back-dl">
+                          <div>
+                            <dt>本命主推</dt>
+                            <dd>紫罗兰永恒花园 / 孤独摇滚！</dd>
+                          </div>
+                          <div>
+                            <dt>循环曲目</dt>
+                            <dd>林宥嘉 · 说谎</dd>
+                          </div>
+                          <div>
+                            <dt>日常成分</dt>
+                            <dd>GTA5线上魔怔逼 / 死二次元 / 爱打黑工</dd>
+                          </div>
+                          <div>
+                            <dt>当前状态</dt>
+                            <dd><span class="status-dot" aria-hidden="true"></span>正在GTA线上撕逼</dd>
+                          </div>
+                        </dl>
+
+                        <div class="pass-back-footer">
+                          <span class="pass-back-code">ID // STARRY-2026-5566POL</span>
+                          <button type="button" class="pass-flip-back-btn" id="btn-flip-back">翻回正面 ↻</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Standing Area for the 3D Minecraft Presenter -->
+            <div class="p3-mc-col">
+              <div class="p3-mc-stage" id="p3-mc-stage" aria-label="点击或拖拽右侧展示通行证的 3D 角色">
+                <div class="p3-floor-shadow" id="p3-floor-shadow" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PAGE 4: Open-Source Pixel Cards + 3D Character Resting On Top ==================== -->
+      <section class="page-slide page-projects" id="page-4" data-page="3" aria-labelledby="page-4-heading">
+        <div class="p4-wrap">
+          <div class="p4-header">
+            <div class="p4-header-copy">
+              <p class="mc-kicker">04 // OPEN SOURCE · GITHUB</p>
+              <h2 id="page-4-heading" class="p4-heading" data-cursor-invert>开源小项目</h2>
+            </div>
+            <a
+              class="p4-github-link"
+              href="https://github.com/5566pol"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="前往 5566pol 的 GitHub 主页"
+            >
+              <svg class="github-mark" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+              <span>github.com/5566pol</span>
+              <span class="arrow-glyph" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Transparent hit zone directly above the 3 Pixel Cards where the 3D character lands & rests -->
+          <div
+            class="p4-mc-hit"
+            id="mc-p4-hit"
+            aria-label="趴在开源卡片上的 3D 角色，点击可挥手，按住拖动可微调视角"
+          ></div>
+
+          <!-- Three Light-Theme Pixel Cards (aligned via CSS Subgrid) -->
+          <div class="p4-repo-grid" id="p4-repo-grid">
+            <article class="pixel-card repo-card" data-variant="sage" data-theme="light">
+              <canvas class="pixel-card-canvas" aria-hidden="true"></canvas>
+              <header class="repo-meta">
+                <span class="repo-index">01 // PYTHON</span>
+                <span class="repo-stats" aria-label="2 个 Star，1 个 Fork">★ 2 · ⑂ 1</span>
+              </header>
+              <h3 class="repo-title">
+                <a
+                  class="repo-card-link"
+                  href="https://github.com/5566pol/PalFastExpeditions"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >PalFastExpeditions</a>
+              </h3>
+              <p class="repo-desc">
+                基于 Rapid OCR 的《幻兽帕鲁》全自动脚本，可自动完成快速远征与打竞技场，解放双手刷取远征材料与战斗卷。
+              </p>
+              <footer class="repo-footer">
+                <ul class="repo-tags" aria-label="项目标签">
+                  <li>Python</li>
+                  <li>Rapid OCR</li>
+                  <li>幻兽帕鲁</li>
+                </ul>
+                <span class="repo-arrow" aria-hidden="true">↗</span>
+              </footer>
+            </article>
+
+            <article class="pixel-card repo-card repo-card--center" data-variant="violet" data-theme="light">
+              <canvas class="pixel-card-canvas" aria-hidden="true"></canvas>
+              <div class="p4-contact-shadow" aria-hidden="true"></div>
+              <header class="repo-meta">
+                <span class="repo-index">02 // JAVASCRIPT</span>
+                <span class="repo-stats">THIS SITE</span>
+              </header>
+              <h3 class="repo-title">
+                <a
+                  class="repo-card-link"
+                  href="https://github.com/5566pol/5566pol.github.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >5566pol.github.io</a>
+              </h3>
+              <p class="repo-desc">
+                也就是你正在逛的这座纯静态个人主页——零框架手搓 Bad Apple 字符画、3D 方块人跨页跳跃、粒子消散与全息通行证。
+              </p>
+              <footer class="repo-footer">
+                <ul class="repo-tags" aria-label="项目标签">
+                  <li>WebGL</li>
+                  <li>Canvas 2D</li>
+                  <li>纯静态</li>
+                </ul>
+                <span class="repo-arrow" aria-hidden="true">↗</span>
+              </footer>
+            </article>
+
+            <article class="pixel-card repo-card" data-variant="blue" data-theme="light">
+              <canvas class="pixel-card-canvas" aria-hidden="true"></canvas>
+              <header class="repo-meta">
+                <span class="repo-index">03 // ANDROID</span>
+                <span class="repo-stats">POLARIS</span>
+              </header>
+              <h3 class="repo-title">
+                <a
+                  class="repo-card-link"
+                  href="https://github.com/5566pol/Project-Infinity-X-v4.2-for-polaris"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Project-Infinity-X-v4.2-for-polaris</a>
+              </h3>
+              <p class="repo-desc">
+                小米 MIX 2S（polaris）的 Project Infinity-X v4.2 第三方移植适配，集成自编译 4.19 内核、SELinux Enforcing 与 Turnip 驱动。
+              </p>
+              <footer class="repo-footer">
+                <ul class="repo-tags" aria-label="项目标签">
+                  <li>MIX 2S</li>
+                  <li>Kernel 4.19</li>
+                  <li>ROM 适配</li>
+                </ul>
+                <span class="repo-arrow" aria-hidden="true">↗</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 5: Zero-G Floating Minecraft Avatar + 17 Voxel Blocks ==================== -->
+      <section class="page-slide page-contact" id="page-5" data-page="4" aria-labelledby="page-5-heading">
+        <div class="p5-wrap">
+          <div class="p5-header">
+            <p class="mc-kicker">05 // ZERO-G ORBIT · FIND ME</p>
+            <h2 id="page-5-heading" class="p5-heading" data-cursor-invert>在失重空间里飘一会儿，顺便找我玩</h2>
+          </div>
+
+          <div class="p5-orbit-stage" id="p5-orbit-stage">
+            <!-- Ultra-subtle ambient starlight motes only (clean gallery paper like studio 3D poster) -->
+            <svg class="p5-orbit-backdrop" viewBox="0 0 1440 680" fill="none" aria-hidden="true">
+              <circle cx="245" cy="118" r="2.2" fill="currentColor" fill-opacity="0.18"/>
+              <circle cx="1180" cy="114" r="2" fill="currentColor" fill-opacity="0.17"/>
+              <circle cx="342" cy="568" r="1.8" fill="currentColor" fill-opacity="0.16"/>
+              <circle cx="1075" cy="558" r="2.2" fill="currentColor" fill-opacity="0.18"/>
+              <circle cx="720" cy="48" r="1.8" fill="currentColor" fill-opacity="0.15"/>
+              <path d="M352 212v8M348 216h8M1082 264v8M1078 268h8" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Single shared WebGL canvas rendering all 23 Minecraft-native 3D pixel voxel blocks -->
+            <canvas class="p5-cubes-canvas" id="p5-cubes-canvas" aria-hidden="true"></canvas>
+
+            <!-- Center Zero-G Interactive Stage for the GIANT Floating 3D Minecraft Hero -->
+            <div
+              class="p5-mc-hit"
+              id="mc-p5-hit"
+              aria-label="漂浮在空中的 3D 角色，点击可失重翻转，按住拖动可自由旋转"
+            >
+              <div class="p5-float-shadow" aria-hidden="true"></div>
+            </div>
+
+            <!-- INNER ORGANIC CLUSTER: 7 Primary Clickable Social / Contact Voxel Blocks closest to the giant MC hero -->
+            <a
+              class="float-cube float-cube--inner float-cube--near float-cube--github"
+              style="--cx: 27%; --cy: 22%; --pcx: 14%; --pcy: 33%;"
+              data-cube="github"
+              data-depth="1.15"
+              data-rx="18"
+              data-ry="22"
+              data-rz="-17"
+              data-speed="0.96"
+              data-phase="0.4"
+              href="https://github.com/5566pol"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="访问 5566pol 的 GitHub 主页"
+            >
+              <span class="visually-hidden">GitHub</span>
+            </a>
+
+            <a
+              class="float-cube float-cube--inner float-cube--hero float-cube--bilibili"
+              style="--cx: 24%; --cy: 48%; --pcx: 11%; --pcy: 47%;"
+              data-cube="bilibili"
+              data-depth="1.3"
+              data-rx="15"
+              data-ry="19"
+              data-rz="14"
+              data-speed="0.86"
+              data-phase="2.1"
+              href="https://space.bilibili.com/3493259980573057"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="访问 5566pol 的 Bilibili 空间"
+            >
+              <span class="visually-hidden">Bilibili</span>
+            </a>
+
+            <a
+              class="float-cube float-cube--inner float-cube--mid float-cube--steam"
+              style="--cx: 28%; --cy: 74%; --pcx: 15%; --pcy: 61%;"
+              data-cube="steam"
+              data-depth="1.05"
+              data-rx="19"
+              data-ry="24"
+              data-rz="-21"
+              data-speed="0.82"
+              data-phase="3.9"
+              href="https://steamcommunity.com/id/5566pol"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="访问 5566pol 的 Steam 主页"
+            >
+              <span class="visually-hidden">Steam</span>
+            </a>
+
+            <a
+              class="float-cube float-cube--inner float-cube--near float-cube--x"
+              style="--cx: 73%; --cy: 24%; --pcx: 86%; --pcy: 33%;"
+              data-cube="x"
+              data-depth="1.2"
+              data-rx="17"
+              data-ry="-22"
+              data-rz="16"
+              data-speed="0.84"
+              data-phase="1.2"
+              href="https://x.com/5566pol"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="访问 5566pol 的 X (Twitter) 主页"
+            >
+              <span class="visually-hidden">X</span>
+            </a>
+
+            <a
+              class="float-cube float-cube--inner float-cube--hero float-cube--qq"
+              style="--cx: 76%; --cy: 47%; --pcx: 89%; --pcy: 47%;"
+              data-cube="qq"
+              data-depth="1.3"
+              data-rx="16"
+              data-ry="-20"
+              data-rz="-15"
+              data-speed="0.98"
+              data-phase="3.1"
+              href="https://qm.qq.com/q/SSMRgBsHSk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="添加 5566pol 的 QQ"
+            >
+              <span class="visually-hidden">QQ</span>
+            </a>
+
+            <a
+              class="float-cube float-cube--inner float-cube--mid float-cube--douyin"
+              style="--cx: 73%; --cy: 70%; --pcx: 85%; --pcy: 61%;"
+              data-cube="douyin"
+              data-depth="1.1"
+              data-rx="18"
+              data-ry="-21"
+              data-rz="19"
+              data-speed="0.92"
+              data-phase="4.8"
+              href="https://www.douyin.com/user/MS4wLjABAAAAO-0fIrA6Zwi-vK0GTzT5muoVHbZIm1l-WS6wqcjP0IVMOVMZI9yLhwu-ucMYFxmn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="访问 5566pol 的抖音主页"
+            >
+              <span class="visually-hidden">抖音</span>
+            </a>
+
+            <button
+              type="button"
+              class="float-cube float-cube--inner float-cube--mid float-cube--mail"
+              style="--cx: 52%; --cy: 85%; --pcx: 51%; --pcy: 73%;"
+              data-cube="mail"
+              data-depth="1.1"
+              data-rx="16"
+              data-ry="-15"
+              data-rz="-12"
+              data-speed="0.94"
+              data-phase="2.7"
+              command="--copy"
+              commandfor="contact-email-value"
+              aria-label="复制邮箱 xiyun_nmsl@qq.com"
+            >
+              <span class="visually-hidden">复制邮箱 xiyun_nmsl@qq.com</span>
+            </button>
+
+            <!-- OUTER ASYMMETRIC ZERO-G SCATTER: 16 AI / Dev / Gaming / MC Voxel Blocks floating in place with cheeky tilt & parallax -->
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 14%; --cy: 11%; --pcx: 13%; --pcy: 7%;"
+              data-cube="vscode"
+              data-label="VS Code"
+              data-depth="0.82"
+              data-rx="18"
+              data-ry="26"
+              data-rz="-22"
+              data-speed="0.88"
+              data-phase="3.4"
+              aria-label="VS Code（点击翻转方块）"
+            >
+              <span class="visually-hidden">VS Code</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 37%; --cy: 8%; --pcx: 38%; --pcy: 6%;"
+              data-cube="antigravity"
+              data-label="Google Antigravity"
+              data-depth="0.92"
+              data-rx="20"
+              data-ry="16"
+              data-rz="14"
+              data-speed="0.82"
+              data-phase="0.9"
+              aria-label="Google Antigravity（点击翻转方块）"
+            >
+              <span class="visually-hidden">Google Antigravity</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 51%; --cy: 7%; --pcx: 62%; --pcy: 6%;"
+              data-cube="gemini"
+              data-label="Google Gemini"
+              data-depth="0.86"
+              data-rx="19"
+              data-ry="-17"
+              data-rz="-13"
+              data-speed="0.90"
+              data-phase="1.8"
+              aria-label="Google Gemini（点击翻转方块）"
+            >
+              <span class="visually-hidden">Google Gemini</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 64%; --cy: 8%; --pcx: 34%; --pcy: 17%;"
+              data-cube="kotlin"
+              data-label="Kotlin"
+              data-depth="0.72"
+              data-rx="18"
+              data-ry="-19"
+              data-rz="18"
+              data-speed="0.85"
+              data-phase="5.6"
+              aria-label="Kotlin（点击翻转方块）"
+            >
+              <span class="visually-hidden">Kotlin</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 84%; --cy: 11%; --pcx: 87%; --pcy: 7%;"
+              data-cube="chatgpt"
+              data-label="ChatGPT"
+              data-depth="0.68"
+              data-rx="17"
+              data-ry="-24"
+              data-rz="22"
+              data-speed="0.78"
+              data-phase="2.6"
+              aria-label="ChatGPT（点击翻转方块）"
+            >
+              <span class="visually-hidden">ChatGPT</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 92%; --cy: 27%; --pcx: 66%; --pcy: 17%;"
+              data-cube="android"
+              data-label="Android"
+              data-depth="0.84"
+              data-rx="16"
+              data-ry="-23"
+              data-rz="-16"
+              data-speed="0.89"
+              data-phase="1.1"
+              aria-label="Android（点击翻转方块）"
+            >
+              <span class="visually-hidden">Android</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 89%; --cy: 46%; --pcx: 89%; --pcy: 19%;"
+              data-cube="codex"
+              data-label="OpenAI Codex"
+              data-depth="0.88"
+              data-rx="20"
+              data-ry="-25"
+              data-rz="-19"
+              data-speed="0.86"
+              data-phase="2.9"
+              aria-label="OpenAI Codex（点击翻转方块）"
+            >
+              <span class="visually-hidden">OpenAI Codex</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 93%; --cy: 65%; --pcx: 88%; --pcy: 77%;"
+              data-cube="excel"
+              data-label="Microsoft Excel"
+              data-depth="0.66"
+              data-rx="18"
+              data-ry="-22"
+              data-rz="15"
+              data-speed="0.80"
+              data-phase="3.7"
+              aria-label="Microsoft Excel（点击翻转方块）"
+            >
+              <span class="visually-hidden">Microsoft Excel</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 86%; --cy: 81%; --pcx: 86%; --pcy: 92%;"
+              data-cube="mimo"
+              data-label="Xiaomi MiMo"
+              data-depth="0.72"
+              data-rx="17"
+              data-ry="-22"
+              data-rz="18"
+              data-speed="0.82"
+              data-phase="4.1"
+              aria-label="Xiaomi MiMo（点击翻转方块）"
+            >
+              <span class="visually-hidden">Xiaomi MiMo</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 74%; --cy: 91%; --pcx: 70%; --pcy: 83%;"
+              data-cube="rockstar"
+              data-label="Rockstar Games"
+              data-depth="0.95"
+              data-rx="18"
+              data-ry="-18"
+              data-rz="16"
+              data-speed="0.94"
+              data-phase="1.5"
+              aria-label="Rockstar Games（点击翻转方块）"
+            >
+              <span class="visually-hidden">Rockstar Games</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 63%; --cy: 92%; --pcx: 62%; --pcy: 94%;"
+              data-cube="ubisoft"
+              data-label="Ubisoft"
+              data-depth="0.68"
+              data-rx="16"
+              data-ry="-15"
+              data-rz="-20"
+              data-speed="0.83"
+              data-phase="4.9"
+              aria-label="Ubisoft（点击翻转方块）"
+            >
+              <span class="visually-hidden">Ubisoft</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 39%; --cy: 91%; --pcx: 39%; --pcy: 94%;"
+              data-cube="java"
+              data-label="Java"
+              data-depth="0.7"
+              data-rx="15"
+              data-ry="15"
+              data-rz="-18"
+              data-speed="0.80"
+              data-phase="0.6"
+              aria-label="Java（点击翻转方块）"
+            >
+              <span class="visually-hidden">Java</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 23%; --cy: 90%; --pcx: 30%; --pcy: 83%;"
+              data-cube="liquidbounce"
+              data-label="LiquidBounce"
+              data-depth="0.9"
+              data-rx="19"
+              data-ry="20"
+              data-rz="17"
+              data-speed="0.91"
+              data-phase="2.3"
+              aria-label="LiquidBounce（点击翻转方块）"
+            >
+              <span class="visually-hidden">LiquidBounce</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-md"
+              style="--cx: 11%; --cy: 76%; --pcx: 15%; --pcy: 92%;"
+              data-cube="rust"
+              data-label="Rust"
+              data-depth="0.65"
+              data-rx="16"
+              data-ry="21"
+              data-rz="21"
+              data-speed="0.92"
+              data-phase="5.2"
+              aria-label="Rust（点击翻转方块）"
+            >
+              <span class="visually-hidden">Rust</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 9%; --cy: 52%; --pcx: 12%; --pcy: 77%;"
+              data-cube="python"
+              data-label="Python"
+              data-depth="0.78"
+              data-rx="19"
+              data-ry="24"
+              data-rz="-16"
+              data-speed="0.84"
+              data-phase="4.5"
+              aria-label="Python（点击翻转方块）"
+            >
+              <span class="visually-hidden">Python</span>
+            </button>
+
+            <button
+              type="button"
+              class="float-cube float-cube--stack float-cube--stack-lg"
+              style="--cx: 7%; --cy: 30%; --pcx: 11%; --pcy: 19%;"
+              data-cube="minecraft"
+              data-label="Minecraft"
+              data-depth="0.88"
+              data-rx="17"
+              data-ry="24"
+              data-rz="15"
+              data-speed="0.87"
+              data-phase="0.2"
+              aria-label="Minecraft（点击翻转方块）"
+            >
+              <span class="visually-hidden">Minecraft</span>
+            </button>
+          </div>
+
+          <div class="p5-footer">
+            <span class="p5-email-chip" id="contact-email-value">xiyun_nmsl@qq.com</span>
+            <span class="p5-copy-toast" id="p5-copy-toast" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <script src="js/config.js"></script>
-  <script src="js/particles.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Tactical Magnetic Corner-Bracket Cursor + Headline Invert Spotlight -->
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true">
+    <span class="reticle-corner corner-tl"></span>
+    <span class="reticle-corner corner-tr"></span>
+    <span class="reticle-corner corner-bl"></span>
+    <span class="reticle-corner corner-br"></span>
+  </div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-invert-spot" id="cursor-invert-spot" aria-hidden="true"></div>
+
+  <script src="js/bad-apple-data.js" defer></script>
+  <script src="js/card-dissolve.js?v=2" defer></script>
+  <script src="js/holo-card.js?v=6" defer></script>
+  <script src="js/pixel-card.js?v=5" defer></script>
+  <script src="js/floating-cubes.js?v=13" defer></script>
+  <script src="js/minecraft-avatar.js?v=11" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>
